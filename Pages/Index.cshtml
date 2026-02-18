@@ -1,0 +1,124 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-4">
+            <i class="bi bi-shield-lock-fill text-primary"></i> Welcome to SafeVault
+        </h1>
+        <p class="lead">Your secure user management platform with robust authentication</p>
+    </div>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="row">
+            <div class="col">
+                <div class="alert alert-success">
+                    <h4><i class="bi bi-check-circle"></i> You have successfully signed in!</h4>
+                    <p>Welcome back, <strong>@User.Identity.Name</strong></p>
+                    @if (User.IsInRole("admin"))
+                    {
+                        <hr />
+                        <p class="mb-0">
+                            <i class="bi bi-shield-check"></i> You have <strong>Administrator</strong> privileges. 
+                            <a href="@Url.Page("/Admin/Dashboard")" class="alert-link">Go to Admin Dashboard</a>
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-file-earmark-text"></i> Available Resources</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <a href="@Url.Page("/WebForm")">Web Form</a> - Access protected forms
+                            </li>
+                            <li class="list-group-item">
+                                <a href="@Url.Page("/Privacy")">Privacy</a> - Privacy information
+                            </li>
+                            @if (User.IsInRole("admin"))
+                            {
+                                <li class="list-group-item">
+                                    <a href="@Url.Page("/Admin/Users")">Manage Users</a> - Administer user accounts
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-info-circle"></i> Your Account Information</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Username:</strong> @User.Identity.Name</li>
+                            <li><strong>Email:</strong> @User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</li>
+                            <li><strong>Role:</strong> 
+                                @if (User.IsInRole("admin"))
+                                {
+                                    <span class="badge bg-danger">Administrator</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">User</span>
+                                }
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h4><i class="bi bi-lock"></i> Secure Access</h4>
+                        <p class="text-muted">Sign in or register to access all features</p>
+                        <div class="d-grid gap-2">
+                            <a href="@Url.Page("/Login")" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i> Sign In
+                            </a>
+                            <a href="@Url.Page("/Register")" class="btn btn-outline-primary btn-lg">
+                                <i class="bi bi-person-plus"></i> Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="bi bi-shield-check text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">RBAC Security</h5>
+                    <p class="text-muted">Role-based access control for maximum security</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="bi bi-key-fill text-success" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">BCrypt Encryption</h5>
+                    <p class="text-muted">Passwords protected with high-security BCrypt hashing</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="bi bi-shield-lock text-danger" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Input Sanitization</h5>
+                    <p class="text-muted">Protection against SQL injection and XSS</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

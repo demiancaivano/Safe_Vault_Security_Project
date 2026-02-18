@@ -1,0 +1,106 @@
+@page
+@model SafeVault.Pages.Admin.SettingsModel
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-4">
+                <i class="bi bi-gear"></i> Settings
+            </h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Page("/Admin/Dashboard")">Admin Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Settings</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-shield-lock"></i> Security
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">System security configuration.</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="bi bi-check-circle text-success"></i> Cookie-based authentication enabled
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-check-circle text-success"></i> BCrypt password hashing
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-check-circle text-success"></i> Role-based access control (RBAC)
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-check-circle text-success"></i> Input sanitization
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-circle"></i> System Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Information about the SafeVault system.</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Version:</strong> 1.0.0
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Framework:</strong> ASP.NET Core
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Database:</strong> MySQL
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Available Roles:</strong> admin, user
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-square"></i> Important Notes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-lightbulb"></i> Security Tips</h6>
+                        <ul>
+                            <li>Regularly change passwords for administrative accounts</li>
+                            <li>Periodically review users registered in the system</li>
+                            <li>Keep software updated to the latest version</li>
+                            <li>Use strong passwords with at least 8 characters, including uppercase letters and numbers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="@Url.Page("/Admin/Dashboard")" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>

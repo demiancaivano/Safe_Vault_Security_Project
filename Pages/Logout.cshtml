@@ -1,0 +1,21 @@
+@page
+@model SafeVault.Pages.LogoutModel
+@{
+    ViewData["Title"] = "Logout - SafeVault";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h3 class="mb-4">You have successfully logged out</h3>
+                    <p class="text-muted">Thank you for using SafeVault</p>
+                    <div class="mt-4">
+                        <a asp-page="/Login" class="btn btn-primary">Sign In Again</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
